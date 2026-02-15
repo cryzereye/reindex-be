@@ -8,9 +8,8 @@ from qdrant_client import models
 from app.modules.hybrid_rag.qdrant_repository import QdrantHybridRepository
 from app.modules.hybrid_rag.schemas import HybridIndexRequest, HybridQueryRequest
 from app.modules.hybrid_rag.sparse_encoder import SparseEncoder
-from app.shared.bedrock.embedding_service import BedrockEmbeddingService
-from app.shared.bedrock.llm_service import BedrockLLMService
 from app.shared.bedrock.schemas import LLMRequest
+from app.shared.model_providers import EmbeddingService, LLMService
 from app.shared.schemas.query import QueryMetadata, QueryResponse, QueryStrategy, SourceDocument
 
 logger = structlog.get_logger()
@@ -26,8 +25,8 @@ class HybridRAGService:
     def __init__(
         self,
         qdrant_repo: QdrantHybridRepository,
-        embedding_service: BedrockEmbeddingService,
-        llm_service: BedrockLLMService,
+        embedding_service: EmbeddingService,
+        llm_service: LLMService,
         sparse_encoder: SparseEncoder,
         chunk_repo: object,
     ) -> None:

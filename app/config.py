@@ -1,4 +1,5 @@
 from functools import lru_cache
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -44,6 +45,15 @@ class Settings(BaseSettings):
     BEDROCK_LLM_MODEL_ID: str = "anthropic.claude-3-sonnet-20240229-v1:0"
     BEDROCK_EMBEDDING_MODEL_ID: str = "amazon.titan-embed-text-v2:0"
     BEDROCK_EMBEDDING_DIMENSION: int = 1024
+
+    # Model provider (bedrock | openrouter)
+    LLM_PROVIDER: Literal["bedrock", "openrouter"] = "bedrock"
+
+    # OpenRouter (when LLM_PROVIDER=openrouter)
+    OPENROUTER_API_KEY: str = ""
+    OPENROUTER_LLM_MODEL: str = "anthropic/claude-3.5-sonnet"
+    OPENROUTER_EMBEDDING_MODEL: str = "openai/text-embedding-3-small"
+    OPENROUTER_EMBEDDING_DIMENSION: int | None = None
 
     # CAG
     CAG_SIMILARITY_THRESHOLD: float = 0.92

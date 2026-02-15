@@ -33,3 +33,6 @@ uploads/
 
 .DS_Store
 Thumbs.db
+
+.cursor/
+.claude/

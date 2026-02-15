@@ -7,9 +7,8 @@ from qdrant_client import models
 
 from app.modules.dense_rag.qdrant_repository import QdrantDenseRepository
 from app.modules.dense_rag.schemas import DenseIndexRequest, DenseQueryRequest
-from app.shared.bedrock.embedding_service import BedrockEmbeddingService
-from app.shared.bedrock.llm_service import BedrockLLMService
 from app.shared.bedrock.schemas import LLMRequest
+from app.shared.model_providers import EmbeddingService, LLMService
 from app.shared.schemas.query import QueryMetadata, QueryResponse, QueryStrategy, SourceDocument
 
 logger = structlog.get_logger()
@@ -25,8 +24,8 @@ class DenseRAGService:
     def __init__(
         self,
         qdrant_repo: QdrantDenseRepository,
-        embedding_service: BedrockEmbeddingService,
-        llm_service: BedrockLLMService,
+        embedding_service: EmbeddingService,
+        llm_service: LLMService,
         chunk_repo: object,
     ) -> None:
         self.qdrant_repo = qdrant_repo

@@ -8,16 +8,14 @@ from app.modules.document_processing.repository import ChunkRepository
 from app.modules.graph_rag.entity_extractor import LLMEntityExtractor
 from app.modules.graph_rag.neo4j_repository import Neo4jRepository
 from app.modules.graph_rag.service import GraphRAGService
-from app.shared.bedrock.client import get_bedrock_client
-from app.shared.bedrock.llm_service import BedrockLLMService
+from app.shared.model_providers import get_llm_service
 
 
 async def get_graph_rag_service(
     db: AsyncSession = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
 ) -> GraphRAGService:
-    bedrock_client = get_bedrock_client()
-    llm_service = BedrockLLMService(bedrock_client, settings.BEDROCK_LLM_MODEL_ID)
+    llm_service = get_llm_service(settings)
 
     driver = neo4j.AsyncGraphDatabase.driver(
         settings.NEO4J_URI,

@@ -5,9 +5,8 @@ import structlog
 
 from app.modules.cag.repository import CacheRepository
 from app.modules.cag.schemas import CAGQueryRequest, CacheStats
-from app.shared.bedrock.embedding_service import BedrockEmbeddingService
-from app.shared.bedrock.llm_service import BedrockLLMService
 from app.shared.bedrock.schemas import LLMRequest
+from app.shared.model_providers import EmbeddingService, LLMService
 from app.shared.schemas.query import QueryMetadata, QueryResponse, QueryStrategy, SourceDocument
 
 logger = structlog.get_logger()
@@ -17,8 +16,8 @@ class CAGService:
     def __init__(
         self,
         repository: CacheRepository,
-        embedding_service: BedrockEmbeddingService,
-        llm_service: BedrockLLMService,
+        embedding_service: EmbeddingService,
+        llm_service: LLMService,
         model_id: str,
     ) -> None:
         self.repository = repository

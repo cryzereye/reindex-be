@@ -2,8 +2,8 @@ import json
 
 import structlog
 
-from app.shared.bedrock.llm_service import BedrockLLMService
 from app.shared.bedrock.schemas import LLMRequest
+from app.shared.model_providers import LLMService
 
 logger = structlog.get_logger()
 
@@ -29,7 +29,7 @@ Rules:
 
 
 class LLMEntityExtractor:
-    def __init__(self, llm_service: BedrockLLMService) -> None:
+    def __init__(self, llm_service: LLMService) -> None:
         self.llm_service = llm_service
 
     async def extract(self, text: str) -> dict:

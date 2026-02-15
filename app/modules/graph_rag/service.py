@@ -15,8 +15,8 @@ from app.modules.graph_rag.schemas import (
     RelationCreate,
     RelationResponse,
 )
-from app.shared.bedrock.llm_service import BedrockLLMService
 from app.shared.bedrock.schemas import LLMRequest
+from app.shared.model_providers import LLMService
 from app.shared.schemas.query import QueryMetadata, QueryResponse, QueryStrategy, SourceDocument
 
 logger = structlog.get_logger()
@@ -37,7 +37,7 @@ class GraphRAGService:
     def __init__(
         self,
         neo4j_repo: Neo4jRepository,
-        llm_service: BedrockLLMService,
+        llm_service: LLMService,
         entity_extractor: LLMEntityExtractor,
         chunk_repo: object,
     ) -> None:
